@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PeakLens • Camera for Android</title>
+<meta name="description" content="A lightweight camera for Android. Shoot locally, see the real photo resolution and choose a capture mode that suits your phone.">
+<meta name="theme-color" content="#101210">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23c4fa66'/%3E%3Cpath d='M9 32 21 12 27 23 24 28 21 23 16 32ZM23 32 31 19 39 32Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101210;color:#f4f6f2;--acid:#c0fa70;--sub:#acb3aa;--line:#323630}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header,footer{width:min(1180px,89%);margin:auto}header,nav,footer,.actions,.bar,.brand,.button{display:flex;align-items:center;gap:1.2rem}header,footer,.bar{justify-content:space-between}header{height:86px;border-bottom:1px solid var(--line)}a{color:inherit;text-decoration:none}button,a{touch-action:manipulation}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a:hover,button:hover{color:var(--acid)}button:disabled{opacity:.48;cursor:wait}.brand{font-size:23px;letter-spacing:-1.3px;font-weight:700;gap:10px}.brand svg{width:34px}nav{font-size:14px;color:#d2d8ce;gap:2rem}nav span{color:var(--acid)}.hero{display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:3%;padding:clamp(42px,6vw,88px) 0}.eyebrow,small,.mode strong,footer,.marks{letter-spacing:1.45px;font:600 11px/1.6 ui-monospace,Consolas,monospace;text-transform:uppercase}.eyebrow{color:var(--acid)}.eyebrow:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentcolor;margin-right:10px;vertical-align:1px}h1{font-size:clamp(60px,7vw,101px);line-height:.99;font-weight:560;letter-spacing:-.077em;margin:23px 0 26px}h1 em{color:var(--acid);font-style:normal}.hero p{font-size:clamp(16px,1.4vw,19px);max-width:420px;line-height:1.58;color:var(--sub);margin:0 0 32px}.actions{gap:12px;flex-wrap:wrap}.button{display:inline-flex;justify-content:center;color:#f4f6f2;gap:10px;padding:0 21px;font-size:15px;font-weight:600;border:1px solid #555c53;border-radius:50px;min-height:52px}.button svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.primary,.primary:hover{background:var(--acid);color:#17200d;border:0}.primary:hover{background:#dbffa2}small{display:block;color:#969f94;margin-top:18px;letter-spacing:1px;font-weight:400;font-size:10px}small a{text-decoration:underline;text-underline-offset:3px}
+.optic{position:relative;margin:auto;width:min(100%,530px);aspect-ratio:1;background:radial-gradient(circle,#59605520 0 50%,transparent 71%);isolation:isolate}
+.optic i,.optic:before,.optic:after{position:absolute;border-radius:100%;content:"";display:block}
+.optic:before{inset:0;background:repeating-conic-gradient(#92998a 0 .25deg,transparent .27deg 3deg);mask:radial-gradient(circle,transparent 67%,#000 67.2%,#000 69%,transparent 69.2%)}
+.optic:after{inset:2%;border:1px solid #42463c;border-top-color:#c4fa7088;transform:rotate(35deg)}
+.rim{inset:7%;background:conic-gradient(from 210deg,#080908,#50554c,#151815,#878b7d,#1c201e,#060706,#313832,#080908);box-shadow:0 32px 50px #0009,0 3px 4px #000,inset 0 0 0 2px #717767}
+.rim:before,.glass:after,.ring:before,.glass:before,.coating:before,.coating:after{content:"";position:absolute;inset:1%;border-radius:50%}
+.rim:before{background:repeating-conic-gradient(#000a 0 .29deg,#dadfcc20 .35deg .51deg,transparent .55deg .98deg)}
+.ring{inset:10%;background:repeating-radial-gradient(circle,#171918 0 1px,#272825 1.7px,#121415 3px);box-shadow:0 0 0 3px #090a0a,0 0 0 4px #525750}
+.ring:before{inset:12%;box-shadow:inset 0 0 0 2px #53584e,0 0 0 4px #080b09,0 0 0 6px #34372d,inset 0 0 24px black}
+.ring svg{position:absolute;width:100%;height:100%;fill:#c0c4b8;letter-spacing:2.4px;font:600 5.4px monospace}
+.glass{inset:18%;background:radial-gradient(ellipse at 62% 50%,#000 0 22%,#070914 38%,#171738 52%,#0b1022 56%,#18302c 62%,#04080e 70%);box-shadow:inset 0 0 13px 5px #000,0 0 0 3px #343732}
+.glass:before{inset:16%;background:repeating-conic-gradient(from 12deg,#899ee82b,transparent 3deg,transparent 29deg,#8baba322 44.9deg,#3b487714 45deg);box-shadow:inset 0 0 23px #000;transform:skew(-7deg)}
+.glass:after{inset:31%;background:radial-gradient(circle at 63% 73%,#101b25,#020308 70%);box-shadow:0 0 24px #000,0 0 0 1px #29524c}
+.coating{inset:19%;background:radial-gradient(ellipse 55% 27% at 45% 9%,#edffcbb0,#92e8b450 30%,transparent 73%),radial-gradient(ellipse 47% 29% at 56% 94%,#9a6bff77,transparent 76%);transform:rotate(-31deg);mix-blend-mode:screen}
+.coating:before{inset:9%;background:radial-gradient(ellipse 15% 6% at 50% 8%,#f5fffca6,transparent),radial-gradient(ellipse 10% 4% at 51% 70%,#9049d75e,transparent),radial-gradient(ellipse 23% 14% at 49% 24%,#59e5bc2e,transparent);box-shadow:inset 0 4px 11px #75b9ab29}
+.coating:after{inset:20%;background:radial-gradient(ellipse at 51% 28%,#a1d8ffb5 0 1%,#9591ff4a 3%,transparent 6%),radial-gradient(ellipse at 62% 76%,#ffb2766e 0 1%,transparent 3%)}
+.tic{background:var(--acid);width:1.1%;height:4.7%;left:49.45%;top:1%;border-radius:2px!important}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:32px 0 36px}.mode{padding:0 10%;border-right:1px solid var(--line)}.mode:first-child{padding-left:0}.mode:last-child{border:none;padding-right:0}.mode strong{color:var(--acid)}.mode h2{font-weight:550;letter-spacing:-1px;margin:8px 0 4px;font-size:27px}.mode p,details p{margin:0;color:var(--sub);font-size:15px;line-height:1.65}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-weight:550}details p{padding:14px 0 0;max-width:700px}footer{color:#9ea69c;letter-spacing:1px;padding:30px 0 45px}
+dialog{width:min(620px,100%);max-height:100dvh;max-width:100%;border:none;background:#101210;border-radius:22px;padding:18px;color:white}dialog::backdrop{background:#050605e8}.bar button{padding:10px;font-size:14px;border-radius:26px;border:1px solid #454943;min-width:66px;min-height:46px}.bar{gap:8px}.frame{position:relative;min-height:124px;margin:14px auto;border-radius:12px;overflow:hidden;background:black;width:fit-content;max-width:100%}video,img{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 240px);margin:auto}.frame.grid:after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 33%,#ffffff69 33%,#ffffff69 33.3%,transparent 33.3%,transparent 66.6%,#ffffff69 66.6%,#ffffff69 66.9%,transparent 66.9%),linear-gradient(transparent 33%,#ffffff69 33%,#ffffff69 33.3%,transparent 33.3%,transparent 66.6%,#ffffff69 66.6%,#ffffff69 66.9%,transparent 66.9%)}.bar #capture{background:#fff;min-width:62px;height:62px;box-shadow:inset 0 0 0 4px #111;outline:2px solid var(--acid);border-radius:50%}#status{color:#cbd0c8;font-size:14px;min-height:23px;text-align:center;margin:12px 0}#count{position:absolute;inset:25% 0;text-align:center;font-size:58px;text-shadow:0 1px 10px #000}.bar [aria-pressed=true]{color:var(--acid);border-color:var(--acid)}[hidden]{display:none!important}
+@media(max-width:830px){.hero{grid-template-columns:1fr;gap:22px;text-align:center;padding:24px 0 42px}.optic{grid-row:1;width:min(58vw,300px)}h1{font-size:clamp(51px,12vw,80px);margin:14px 0 18px}.hero p{margin:0 auto 24px}.actions{justify-content:center}.mode{padding:0 7%}header{height:68px}nav{gap:15px;font-size:13px}.brand{font-size:20px}.brand svg{width:28px}}
+@media(max-width:580px){.modes{grid-template-columns:1fr;padding:6px 0}.mode,.mode:first-child,.mode:last-child{padding:20px 0;border-right:none}.mode+.mode{border-top:1px solid var(--line)}.mode h2{margin-top:2px;font-size:24px}.actions{gap:8px}.actions .button{padding:0 14px;font-size:14px;min-height:49px;gap:6px}.eyebrow{font-size:10px}footer{font-size:9px}nav a:first-child{display:none}dialog{border-radius:14px;padding:14px}.bar button{min-width:54px}.hero p{font-size:15px}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c0fa70"/><path d="M9 32 21 12 27 23 24 28 21 23 16 32ZM23 32 31 19 39 32Z" fill="#101210"/></svg>PeakLens</div>
+<nav><a href="#modes">Camera modes</a><a href="https://github.com/GuglothNaresh-04/PeakLens">GitHub <span>↗</span></a></nav></header>
+<main><section class="hero">
+<div><div class="eyebrow">Android camera &nbsp; / &nbsp; Preview 1.0</div>
+<h1>Real detail.<br><em>Light touch.</em></h1>
+<p>Choose faster shots or finer detail. PeakLens uses the resolution your phone offers and keeps your photos on your device.</p>
+<div class="actions"><a class="button primary" href="PeakLens.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download APK</a>
+<button class="button" id="openCam"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="12.5" r="4"/></svg>Try camera</button></div>
+<small>Android 6+ &nbsp; · &nbsp; 1.2 MB &nbsp; · &nbsp; <a href="SHA256SUMS.txt">SHA-256</a></small></div>
+<div class="optic" aria-hidden="true"><i class="rim"></i><i class="ring"><svg viewBox="0 0 200 200"><defs><path id="circle" d="M100 100m-85 0a85 85 0 1 1 170 0a85 85 0 1 1 -170 0"/></defs><text text-anchor="middle"><textPath href="#circle" startOffset="25%">PEAKLENS • MOBILE OPTICS</textPath></text><text text-anchor="middle"><textPath href="#circle" startOffset="75%">LITE   /   PHOTO   /   DETAIL</textPath></text></svg></i><i class="glass"></i><i class="coating"></i><i class="tic"></i></div>
+</section>
+<section class="modes" id="modes">
+<div class="mode"><strong>01 / Speed</strong><h2>Lite</h2><p>For quick shots and phones with less memory. Prefers smaller files around 5 MP or lower.</p></div>
+<div class="mode"><strong>02 / Everyday</strong><h2>Photo</h2><p>Balance detail and file size. Tap to focus, adjust exposure and use the grid to line up your shot.</p></div>
+<div class="mode"><strong>03 / Daylight</strong><h2>Detail</h2><p>Request the highest compatible resolution. Hold still in bright light for the clearest results.</p></div>
+</section>
+<details><summary>Will I get the full 50 MP?</summary><p>Only if Android offers that resolution to the app. The camera badge shows the active capture size, and the saved dimensions appear after each shot. PeakLens never enlarges a photo to increase its pixel count. HDR, Night and Portrait depend on the camera manufacturer.</p></details>
+<details><summary>How do I install or try it?</summary><p>On Android, download the preview APK and follow the installation prompts if you trust its source. This preview still needs testing on different phones. You can also select Try camera in a supported browser, including on iPhone. The browser version has fewer controls and can use a lower resolution.</p></details>
+<details><summary>Where are my photos stored?</summary><p>The Android app saves to your gallery. The browser shows a review before you save. Neither sends photos to a server. Your device's own cloud backup settings still apply.</p></details>
+</main>
+<footer><span>PeakLens &nbsp; / &nbsp; 1.0</span><a href="https://github.com/GuglothNaresh-04/PeakLens">Source code ↗</a></footer>
+<dialog id="cam" aria-label="Browser camera">
+<div class="bar"><strong>PeakLens</strong><button id="timer" aria-pressed="false">Timer</button><button id="closeCam">Close</button></div>
+<div class="frame" id="frame"><video muted autoplay playsinline id="view"></video><img hidden id="still" alt="Captured photo"><div id="count"></div></div>
+<p id="status" role="status">Opening camera…</p>
+<div class="bar" id="live"><button id="grid" aria-pressed="false">Grid</button><button id="capture" aria-label="Take photo" disabled></button><button id="flip">Flip</button></div>
+<div class="bar" id="review" hidden><button id="again">Retake</button><a class="button primary" id="save" download>Save photo ↓</a></div>
+</dialog>
+<script src="camera.js"></script>
+</body></html>
