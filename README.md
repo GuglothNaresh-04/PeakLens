@@ -4,6 +4,14 @@ Lightweight Android still camera for Android 6.0 and newer. PeakLens saves JPEGs
 
 **Preview build** · [Get the Android APK](https://github.com/GuglothNaresh-04/PeakLens/raw/refs/heads/main/PeakLens.apk) · [Verify the checksum](SHA256SUMS.txt)
 
+## Photo quality in version 1.1
+
+After saving a photo, tap **Photo quality** below the mode selector. The report shows actual saved dimensions, capture mode, zoom, shutter duration and ISO when recorded. A brightness histogram and near-black/near-white pixel measurements help decide whether to retake with different lighting or EV. Low edge contrast is described as limited visible texture because smooth subjects and blur can look alike.
+
+The app samples the saved JPEG at a maximum of 768 pixels on its longest side, using a background worker. The original image is preserved. The report is available for the most recent shot in the current app session. Missing EXIF data is shown as not recorded. Photo and Detail now request JPEG quality 98 and 100 respectively. This reduces compression loss but cannot restore uncaptured detail and may increase file size.
+
+The report gives conditional advice about Night, HDR, camera support, longer exposures and high ISO. Its thresholds are general heuristics. They have not been calibrated across camera models. There is no overall image-quality score or guaranteed blur/noise detection. Compare the subject at full size, using identical framing and light, before deciding which mode looks better.
+
 ## First photo
 
 1. Check the APK against the published digest before installing.

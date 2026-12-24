@@ -33,7 +33,7 @@ dialog{width:min(620px,100%);max-height:100dvh;max-width:100%;border:none;backgr
 <header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c0fa70"/><path d="M9 32 21 12 27 23 24 28 21 23 16 32ZM23 32 31 19 39 32Z" fill="#101210"/></svg>PeakLens</div>
 <nav><a href="#modes">Camera modes</a><a href="https://github.com/GuglothNaresh-04/PeakLens">GitHub <span>↗</span></a></nav></header>
 <main><section class="hero">
-<div><div class="eyebrow">Android camera &nbsp; / &nbsp; Preview 1.0</div>
+<div><div class="eyebrow">Android camera &nbsp; / &nbsp; Preview 1.1</div>
 <h1>Real detail.<br><em>Light touch.</em></h1>
 <p>Choose faster shots or finer detail. PeakLens uses the resolution your phone offers and keeps your photos on your device.</p>
 <div class="actions"><a class="button primary" href="PeakLens.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download APK</a>
@@ -46,11 +46,12 @@ dialog{width:min(620px,100%);max-height:100dvh;max-width:100%;border:none;backgr
 <div class="mode"><strong>02 / Everyday</strong><h2>Photo</h2><p>Balance detail and file size. Tap to focus, adjust exposure and use the grid to line up your shot.</p></div>
 <div class="mode"><strong>03 / Daylight</strong><h2>Detail</h2><p>Request the highest compatible resolution. Hold still in bright light for the clearest results.</p></div>
 </section>
+<details><summary>How do I check photo quality?</summary><p>In Android version 1.1, take a photo and tap Photo quality below the modes. Inspect its dimensions, exposure metadata, brightness histogram and retake suggestions. This samples the saved photo and leaves the original unchanged. A smooth subject may resemble blur in the measurements.</p></details>
 <details><summary>Will I get the full 50 MP?</summary><p>Only if Android offers that resolution to the app. The camera badge shows the active capture size, and the saved dimensions appear after each shot. PeakLens never enlarges a photo to increase its pixel count. HDR, Night and Portrait depend on the camera manufacturer.</p></details>
 <details><summary>How do I install or try it?</summary><p>On Android, download the preview APK and follow the installation prompts if you trust its source. This preview still needs testing on different phones. You can also select Try camera in a supported browser, including on iPhone. The browser version has fewer controls and can use a lower resolution.</p></details>
 <details><summary>Where are my photos stored?</summary><p>The Android app saves to your gallery. The browser shows a review before you save. Neither sends photos to a server. Your device's own cloud backup settings still apply.</p></details>
 </main>
-<footer><span>PeakLens &nbsp; / &nbsp; 1.0</span><a href="https://github.com/GuglothNaresh-04/PeakLens">Source code ↗</a></footer>
+<footer><span>PeakLens &nbsp; / &nbsp; 1.1</span><a href="https://github.com/GuglothNaresh-04/PeakLens">Source code ↗</a></footer>
 <dialog id="cam" aria-label="Browser camera">
 <div class="bar"><strong>PeakLens</strong><button id="timer" aria-pressed="false">Timer</button><button id="closeCam">Close</button></div>
 <div class="frame" id="frame"><video muted autoplay playsinline id="view"></video><img hidden id="still" alt="Captured photo"><div id="count"></div></div>
